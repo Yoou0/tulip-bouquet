@@ -205,7 +205,7 @@ function buildPaper(){
   newItem(PAPER_M, 0, [0,1,0]);
   const layers = [[5,0.5],[7,0.1]];
   layers.forEach(([corners, turn], layer) => {
-    const NA = 245, NS = 74;
+    const NA = 300, NS = 86;
     addGrid(NS, NA, (i,j) => {
       const a = -Math.PI + TAU * j / NA, s = i / (NS-1);
       const side = Math.abs(a) / Math.PI;
@@ -215,7 +215,7 @@ function buildPaper(){
       const fold = Math.sin(a*9 + 1.4*layer) + 0.5*Math.sin(a*16 + 2.0);
       const lip = sstep(0.80,1.0,s) * (1 - sstep(0.35,0.75,side));
       let r = 0.30 + 2.35*Math.pow(q,0.80) + 0.10*layer*sstep(0.1,0.5,q) + 0.14*lip;
-      r += 0.055 * fold * sstep(0,0.2,q) * (1 - 0.6*q);
+      r += 0.040 * fold * sstep(0,0.2,q) * (1 - 0.6*q);
       const y = 5.0*q - 0.16*lip*lip;
       const tone = 0.66 + 0.16*fold*(1-0.6*q) + 0.10*s - 0.35*Math.exp(-Math.pow(q/0.07,2));
       let c = mixc(PAPER_D, PAPER_L, clamp(tone,0,1));
@@ -225,12 +225,12 @@ function buildPaper(){
     }, [0,0,0], PAPER_M);
   });
   // lower cone
-  const NA = 150, NS = 50;
+  const NA = 195, NS = 62;
   addGrid(NS, NA, (i,j) => {
     const a = TAU * j / NA, s = i / (NS-1);
     const fold = Math.sin(a*7) + 0.5*Math.sin(a*12 + 1.0);
-    const r = (0.30 + 0.72*Math.sin(Math.PI/2 * Math.pow(s,0.8))) * (1 + 0.10*fold*(1-0.4*s));
-    const c = mixc(PAPER_D, PAPER_L, clamp(0.55 + 0.26*fold + 0.15*s, 0, 1));
+    const r = (0.30 + 0.72*Math.sin(Math.PI/2 * Math.pow(s,0.8))) * (1 + 0.06*fold*(1-0.4*s));
+    const c = mixc(PAPER_D, PAPER_L, clamp(0.58 + 0.18*fold + 0.15*s, 0, 1));
     return { p:[r*Math.sin(a), -1.75*s + 0.05*fold*s, r*Math.cos(a)], c,
              arrive:0.45*s, skip: Math.cos(a) <= -0.55 };
   }, [0,0,0], PAPER_M);
@@ -808,8 +808,8 @@ function frame(now){
       if (row < rows-1) closest = Math.min(closest, near[cell+cols]);
       let contact = 1;
       if (matGrid[cell] !== PETAL_M){
-        const soft = 1 - 0.62*sstep(0.02, 0.85, d - around[cell]);
-        contact = soft * (isFinite(closest) ? 1 - 0.52*sstep(0.06, 0.35, d - closest) : 1);
+        const soft = 1 - 0.50*sstep(0.02, 0.85, d - around[cell]);
+        contact = soft * (isFinite(closest) ? 1 - 0.38*sstep(0.06, 0.35, d - closest) : 1);
       }
       const inv = bright*contact/cnt[cell];
       let r = sumR[cell]*inv, g = sumG[cell]*inv, b = sumB[cell]*inv;
