@@ -225,12 +225,12 @@ function buildPaper(){
     }, [0,0,0], PAPER_M);
   });
   // lower cone
-  const NA = 195, NS = 62;
+  const NA = 260, NS = 70;
   addGrid(NS, NA, (i,j) => {
     const a = TAU * j / NA, s = i / (NS-1);
     const fold = Math.sin(a*7) + 0.5*Math.sin(a*12 + 1.0);
-    const r = (0.30 + 0.72*Math.sin(Math.PI/2 * Math.pow(s,0.8))) * (1 + 0.06*fold*(1-0.4*s));
-    const c = mixc(PAPER_D, PAPER_L, clamp(0.58 + 0.18*fold + 0.15*s, 0, 1));
+    const r = (0.30 + 0.72*Math.sin(Math.PI/2 * Math.pow(s,0.8))) * (1 + 0.03*fold*(1-0.4*s));
+    const c = mixc(PAPER_D, PAPER_L, clamp(0.62 + 0.08*fold + 0.15*s, 0, 1));
     return { p:[r*Math.sin(a), -1.75*s + 0.05*fold*s, r*Math.cos(a)], c,
              arrive:0.45*s, skip: Math.cos(a) <= -0.55 };
   }, [0,0,0], PAPER_M);
