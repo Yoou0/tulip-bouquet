@@ -19,8 +19,8 @@
     text-shadow:0 0 18px rgba(255,150,140,.45), 0 2px 10px rgba(0,0,0,.8);
   }
   #caption.show { opacity:1; }
-  #caption .name { font-size:clamp(26px, 7vw, 42px); letter-spacing:.02em; }
-  #caption .msg { margin-top:6px; font-size:clamp(15px, 4vw, 20px); color:#d9b8ac; font-style:italic; }
+  #caption .name { font-size:clamp(23px, 6.4vw, 38px); letter-spacing:.02em; line-height:1.25; }
+  #caption .msg { margin-top:8px; font-size:clamp(14px, 3.8vw, 18px); color:#d9b8ac; font-style:italic; line-height:1.65; white-space:pre-line; }
 </style>
 </head>
 <body>
@@ -34,8 +34,8 @@ const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 const params = new URLSearchParams(location.search);
 const caption = document.getElementById('caption');
-const capName = params.get('name') || '';
-const capMsg = params.get('msg') || '';
+const capName = params.get('name') || 'my love, my soul, my qoqo';
+const capMsg = params.get('msg') || 'بحبك\nI love you\nJe t’aime\nTe amo\nTi amo';
 if (capName || capMsg) {
   caption.querySelector('.name').textContent = capName;
   caption.querySelector('.msg').textContent = capMsg;
@@ -236,8 +236,8 @@ function resize() {
   cellW = clamp(W / 64, 5.4, 8.5);
   cellH = cellW * 1.42;
   cols = Math.ceil(W / cellW); rows = Math.ceil(H / cellH);
-  scale = Math.min(W / 2.24, H / 3.55);
-  cx0 = W / 2; cy0 = H * 0.49;
+  scale = Math.min(W / 2.24, H / ((capName || capMsg) ? 3.95 : 3.55));
+  cx0 = W / 2; cy0 = H * ((capName || capMsg) ? 0.425 : 0.49);
 }
 addEventListener('resize', resize);
 resize();
